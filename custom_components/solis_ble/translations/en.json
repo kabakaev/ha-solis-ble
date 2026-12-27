@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Set up {name}",
+        "description": "Configure the discovered Solis inverter ({name}).",
+        "data": {
+          "name": "Name",
+          "slave_id": "Modbus slave ID",
+          "scan_interval": "Poll interval (seconds)",
+          "battery_energy_scale": "Battery energy scaling profile (hv or lv)",
+          "reverse_grid_meter": "Reverse grid CT meter direction (enable if raw negative means export)",
+          "connect_timeout": "Connection timeout (seconds)",
+          "connect_max_attempts": "Connection attempts",
+          "cmd_timeout": "Command timeout (seconds)",
+          "cmd_retries": "Command retries"
+        }
+      },
+      "user": {
+        "title": "Add Solis S6 BLE Inverter",
+        "description": "Enter the Bluetooth MAC address of your Solis inverter.",
+        "data": {
+          "name": "Name",
+          "address": "Bluetooth MAC address",
+          "slave_id": "Modbus slave ID",
+          "scan_interval": "Poll interval (seconds)",
+          "battery_energy_scale": "Battery energy scaling profile (hv or lv)",
+          "reverse_grid_meter": "Reverse grid CT meter direction (enable if raw negative means export)",
+          "connect_timeout": "Connection timeout (seconds)",
+          "connect_max_attempts": "Connection attempts",
+          "cmd_timeout": "Command timeout (seconds)",
+          "cmd_retries": "Command retries"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Device is already configured."
+    },
+    "error": {
+      "invalid_address": "Invalid Bluetooth MAC address (expected AA:BB:CC:DD:EE:FF)."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Solis S6 BLE Options",
+        "data": {
+          "slave_id": "Modbus slave ID",
+          "scan_interval": "Poll interval (seconds)",
+          "battery_energy_scale": "Battery energy scaling profile (hv or lv)",
+          "reverse_grid_meter": "Reverse grid CT meter direction (enable if raw negative means export)",
+          "connect_timeout": "Connection timeout (seconds)",
+          "connect_max_attempts": "Connection attempts",
+          "cmd_timeout": "Command timeout (seconds)",
+          "cmd_retries": "Command retries"
+        }
+      }
+    }
+  }
+}
