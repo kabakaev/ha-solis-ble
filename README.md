@@ -45,6 +45,8 @@ Works directly with a local Bluetooth adapter or through any **ESPHome Bluetooth
 | `connect_max_attempts` | `5` | Number of BLE connection attempts (`1-10`). |
 | `cmd_timeout` | `10` | Per-register-block read timeout in seconds (`2-60`). |
 | `cmd_retries` | `2` | Retries per failed register block (`0-5`). |
+| `otlp_endpoint` | `""` | Optional OTLP/HTTP JSON metrics endpoint (e.g., `http://openobserve:5080/api/default/v1/metrics`). |
+| `otlp_authorization` | `""` | Optional HTTP `Authorization` header value (e.g., `Basic ...` or `Bearer ...`). |
 
 ## ESPHome Bluetooth Proxy
 

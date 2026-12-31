@@ -13,6 +13,8 @@ from .const import (
     CONF_CMD_TIMEOUT,
     CONF_CONNECT_MAX_ATTEMPTS,
     CONF_CONNECT_TIMEOUT,
+    CONF_OTLP_AUTHORIZATION,
+    CONF_OTLP_ENDPOINT,
     CONF_REVERSE_GRID_METER,
     CONF_SCAN_INTERVAL,
     CONF_SLAVE_ID,
@@ -21,6 +23,8 @@ from .const import (
     DEFAULT_CMD_TIMEOUT,
     DEFAULT_CONNECT_MAX_ATTEMPTS,
     DEFAULT_CONNECT_TIMEOUT,
+    DEFAULT_OTLP_AUTHORIZATION,
+    DEFAULT_OTLP_ENDPOINT,
     DEFAULT_REVERSE_GRID_METER,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_SLAVE_ID,
@@ -51,6 +55,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         ),
         cmd_timeout=cfg.get(CONF_CMD_TIMEOUT, DEFAULT_CMD_TIMEOUT),
         cmd_retries=cfg.get(CONF_CMD_RETRIES, DEFAULT_CMD_RETRIES),
+        otlp_endpoint=cfg.get(CONF_OTLP_ENDPOINT, DEFAULT_OTLP_ENDPOINT),
+        otlp_authorization=cfg.get(
+            CONF_OTLP_AUTHORIZATION, DEFAULT_OTLP_AUTHORIZATION
+        ),
+        inverter_name=entry.title,
     )
     await coordinator.async_config_entry_first_refresh()
 

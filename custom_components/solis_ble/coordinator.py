@@ -25,10 +25,13 @@ from .const import (
     DEFAULT_CMD_TIMEOUT,
     DEFAULT_CONNECT_MAX_ATTEMPTS,
     DEFAULT_CONNECT_TIMEOUT,
+    DEFAULT_OTLP_AUTHORIZATION,
+    DEFAULT_OTLP_ENDPOINT,
     DEFAULT_REVERSE_GRID_METER,
     DOMAIN,
     REGISTER_BLOCKS,
 )
+from .otlp import async_export_otlp
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -253,6 +256,9 @@ class SolisBleCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         connect_max_attempts: int = DEFAULT_CONNECT_MAX_ATTEMPTS,
         cmd_timeout: float = DEFAULT_CMD_TIMEOUT,
         cmd_retries: int = DEFAULT_CMD_RETRIES,
+        otlp_endpoint: str = DEFAULT_OTLP_ENDPOINT,
+        otlp_authorization: str = DEFAULT_OTLP_AUTHORIZATION,
+        inverter_name: str = DOMAIN,
     ) -> None:
         super().__init__(
             hass,
@@ -268,6 +274,9 @@ class SolisBleCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.connect_max_attempts = connect_max_attempts
         self.cmd_timeout = cmd_timeout
         self.cmd_retries = cmd_retries
+        self.otlp_endpoint = otlp_endpoint.strip()
+        self.otlp_authorization = otlp_authorization.strip()
+        self.inverter_name = inverter_name
         self._client: BleakClient | None = None
         self._lock = asyncio.Lock()
         self._accepting_notify = False
@@ -472,6 +481,18 @@ class SolisBleCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 raise UpdateFailed("No Solis BLE telemetry blocks succeeded")
 
             self._consecutive_update_failures = 0
-            return decode_registers(
+            decoded = decode_registers(
                 regs, self.battery_energy_scale, self.reverse_grid_meter
             )
+            if self.otlp_endpoint:
+                self.hass.async_create_task(
+                    async_export_otlp(
+                        self.hass,
+                        self.otlp_endpoint,
+                        self.otlp_authorization,
+                        decoded,
+                        address=self.address,
+                        name=self.inverter_name,
+                    )
+                )
+            return decoded

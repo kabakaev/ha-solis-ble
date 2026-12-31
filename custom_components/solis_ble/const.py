@@ -13,6 +13,8 @@ CONF_CONNECT_TIMEOUT = "connect_timeout"
 CONF_CONNECT_MAX_ATTEMPTS = "connect_max_attempts"
 CONF_CMD_TIMEOUT = "cmd_timeout"
 CONF_CMD_RETRIES = "cmd_retries"
+CONF_OTLP_ENDPOINT = "otlp_endpoint"
+CONF_OTLP_AUTHORIZATION = "otlp_authorization"
 
 DEFAULT_NAME = "Solis Inverter"
 DEFAULT_MODEL = "S6 Hybrid (BLE)"
@@ -41,6 +43,8 @@ DEFAULT_CONNECT_TIMEOUT = 30
 DEFAULT_CONNECT_MAX_ATTEMPTS = 5
 DEFAULT_CMD_TIMEOUT = 10
 DEFAULT_CMD_RETRIES = 2
+DEFAULT_OTLP_ENDPOINT = ""
+DEFAULT_OTLP_AUTHORIZATION = ""
 
 # Input register (FC 0x04) blocks to read each cycle: (start_register, count).
 REGISTER_BLOCKS: tuple[tuple[int, int], ...] = (

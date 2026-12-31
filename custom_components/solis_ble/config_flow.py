@@ -25,6 +25,8 @@ from .const import (
     CONF_CMD_TIMEOUT,
     CONF_CONNECT_MAX_ATTEMPTS,
     CONF_CONNECT_TIMEOUT,
+    CONF_OTLP_AUTHORIZATION,
+    CONF_OTLP_ENDPOINT,
     CONF_REVERSE_GRID_METER,
     CONF_SCAN_INTERVAL,
     CONF_SLAVE_ID,
@@ -34,6 +36,8 @@ from .const import (
     DEFAULT_CONNECT_MAX_ATTEMPTS,
     DEFAULT_CONNECT_TIMEOUT,
     DEFAULT_NAME,
+    DEFAULT_OTLP_AUTHORIZATION,
+    DEFAULT_OTLP_ENDPOINT,
     DEFAULT_REVERSE_GRID_METER,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_SLAVE_ID,
@@ -91,6 +95,16 @@ def _options_schema(defaults: dict[str, Any]) -> vol.Schema:
                 CONF_CMD_RETRIES,
                 default=defaults.get(CONF_CMD_RETRIES, DEFAULT_CMD_RETRIES),
             ): vol.All(vol.Coerce(int), vol.Range(min=0, max=5)),
+            vol.Optional(
+                CONF_OTLP_ENDPOINT,
+                default=defaults.get(CONF_OTLP_ENDPOINT, DEFAULT_OTLP_ENDPOINT),
+            ): str,
+            vol.Optional(
+                CONF_OTLP_AUTHORIZATION,
+                default=defaults.get(
+                    CONF_OTLP_AUTHORIZATION, DEFAULT_OTLP_AUTHORIZATION
+                ),
+            ): str,
         }
     )
 

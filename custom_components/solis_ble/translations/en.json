@@ -13,7 +13,9 @@
           "connect_timeout": "Connection timeout (seconds)",
           "connect_max_attempts": "Connection attempts",
           "cmd_timeout": "Command timeout (seconds)",
-          "cmd_retries": "Command retries"
+          "cmd_retries": "Command retries",
+          "otlp_endpoint": "OTLP/HTTP metrics endpoint URL (optional)",
+          "otlp_authorization": "OTLP Authorization header (optional)"
         }
       },
       "user": {
@@ -29,7 +31,9 @@
           "connect_timeout": "Connection timeout (seconds)",
           "connect_max_attempts": "Connection attempts",
           "cmd_timeout": "Command timeout (seconds)",
-          "cmd_retries": "Command retries"
+          "cmd_retries": "Command retries",
+          "otlp_endpoint": "OTLP/HTTP metrics endpoint URL (optional)",
+          "otlp_authorization": "OTLP Authorization header (optional)"
         }
       }
     },
@@ -52,7 +56,9 @@
           "connect_timeout": "Connection timeout (seconds)",
           "connect_max_attempts": "Connection attempts",
           "cmd_timeout": "Command timeout (seconds)",
-          "cmd_retries": "Command retries"
+          "cmd_retries": "Command retries",
+          "otlp_endpoint": "OTLP/HTTP metrics endpoint URL (optional)",
+          "otlp_authorization": "OTLP Authorization header (optional)"
         }
       }
     }
